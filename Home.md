@@ -1,1 +1,1 @@
-Welcome to the Generals-RL wiki!
+This wiki is just starting, but you can expect growth in upcoming days!
