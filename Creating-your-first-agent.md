@@ -54,6 +54,7 @@ agent = ... # call initializer of your agent (ideally subclassed from Agent clas
 npc = ExpanderAgent() # initialize NPC you wish to play against
 
 # Create environment with default setting and tell it who will play
+# For RL training, we recommend render_mode=None to run much faster
 env = gym.make("gym-generals-v0", agent=agent, npc=npc, render_mode="human")
 
 observation, info = env.reset() # reset basically creates a new game
