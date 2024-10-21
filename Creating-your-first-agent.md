@@ -44,7 +44,7 @@ You can choose either of them, based on your needs. Explanation follows..
 2. you submit actions only for one agent
 
 This is useful if you want to beat one specific agent or want to control only one agent.
-#### Code example:
+#### Code example
 ```python
 import gymnasium as gym
 from generals.agents import RandomAgent, ExpanderAgent # also import your agent
@@ -67,3 +67,38 @@ If you want custom map properties, or even some specific map, you can do so easi
 Check our [README.md](https://github.com/strakam/generals-bots/blob/master/README.md) for more detail.
 
 ## 🦁 PettingZoo
+`PettingZoo` is intended for multi-agent play. In our case it means that
+- you control all agents at once
+- you have easy setup for self-play
+### Code example
+```python
+from generals.agents import RandomAgent, ExpanderAgent
+from generals.envs import PettingZooGenerals
+
+# Initialize agents
+random = RandomAgent()
+expander = ExpanderAgent()
+
+# Store agents in a dictionary - they are called by id, which will come handy
+agents = {
+    random.id: random,
+    expander.id: expander,
+}
+
+# Create environment
+env = PettingZooGenerals(agents=agents, render_mode="human")
+observations, info = env.reset()
+
+done = False
+while not done:
+    actions = {}
+    for agent in env.agents: # go over agent ids
+        # Ask each agent for his action
+        actions[agent] = agents[agent].act(observations[agent])
+    # All agents perform their actions
+    observations, rewards, terminated, truncated, info = env.step(actions) # perform all actions
+    done = any(terminated.values()) or any(truncated.values())
+    env.render()
+```
+> [!Tip]
+> Check [examples/](https://github.com/strakam/generals-bots/tree/master/examples) for more examples 🚀! 
