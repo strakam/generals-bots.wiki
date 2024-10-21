@@ -101,4 +101,4 @@ while not done:
     env.render()
 ```
 > [!Tip]
-> Check [examples/](https://github.com/strakam/generals-bots/tree/master/examples) for more examples 🚀! 
+> Check [here](https://github.com/strakam/generals-bots/tree/master/examples) for more examples 🚀! 
