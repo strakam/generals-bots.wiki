@@ -49,5 +49,5 @@ If your opponent also had `42` army, the battle ends in a draw, but your opponen
 >
 > It might happen, that the first player wants to move to the `cell` that the second player wants to leave.
 > In this case, there is a `priority`. Either first player captures the `cell` and the second player can't leave (because his army was captured), or the second player leaves the `cell` and only then the first player moves there.
-> For this scenario, `priority` is introduced. It is randomly assigned to one player at the start of the game and alternates between
+> For this scenario, `priority` is introduced. It is assigned to the first player in the player list at the start of the game and alternates between
 > players on every move. This information is encoded in `Observation` under the `priority` key.
