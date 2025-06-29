@@ -37,36 +37,6 @@ They specify how environments should be organized and how they should run. Compl
 - developer familiarity and most importantly,
 - allows you to use RL frameworks such as `stable baslines3` or `RLlib` for easy out-of-the-box access to RL algorithms.
 
-You can choose either of them, based on your needs. Explanation follows..
-## 🤸 Gymnasium
-`Gymnasium` is intended for single-agent environment. In our case it means that
-1. you can play only against [agents that are in this repository](https://github.com/strakam/generals-bots/tree/dev/generals/agents) 
-2. you submit actions only for one agent
-
-This is useful if you want to beat one specific agent or want to control only one agent.
-#### Code example
-```python
-import gymnasium as gym
-from generals.agents import RandomAgent, ExpanderAgent # also import your agent
-
-# Initialize agents
-agent = ... # call initializer of your agent (ideally subclassed from Agent class)
-npc = ExpanderAgent() # initialize NPC you wish to play against
-
-# Create environment with default setting and tell it who will play
-# For RL training, we recommend render_mode=None to run much faster
-env = gym.make("gym-generals-v0", agent=agent, npc=npc, render_mode="human")
-
-observation, info = env.reset() # reset basically creates a new game
-terminated = truncated = False
-while not (terminated or truncated):
-    action = agent.act(observation) # we send your agent what he sees and he should reply with its action
-    observation, reward, terminated, truncated, info = env.step(action) # run simulator for one step
-    env.render() # show what happened
-```
-If you want custom map properties, or even some specific map, you can do so easily!
-Check our [README.md](https://github.com/strakam/generals-bots/blob/master/README.md) for more detail.
-
 ## 🦁 PettingZoo
 `PettingZoo` is intended for multi-agent play. In our case it means that
 - you control all agents at once
